@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { motifs, STITCH_COLORS, type MotifName, type Recolor, type Stitch } from '#lib/motifs.ts';
+	import { motifs, stitchColor, type MotifName, type Recolor } from '#lib/motifs.ts';
 	import { cssColor, type PaletteColor } from '#lib/palette.ts';
 
 	type Props = {
@@ -9,7 +9,7 @@
 		recolor?: Recolor;
 	};
 
-	let { sequence, background, recolor = {} }: Props = $props();
+	let { sequence, background, recolor }: Props = $props();
 
 	const STITCH_PX = 3;
 	const GAP_STITCHES = 9;
@@ -27,10 +27,6 @@
 		});
 		return { width, height, items };
 	});
-
-	function fill(stitch: Stitch): string {
-		return cssColor(recolor[stitch] ?? STITCH_COLORS[stitch]);
-	}
 </script>
 
 <div class="band" style:background={cssColor(background)} aria-hidden="true">
@@ -46,7 +42,7 @@
 				{#each tile.items as item (item.x)}
 					<g transform="translate({item.x} {item.y})">
 						{#each item.layers as layer (layer.stitch)}
-							<path d={layer.d} fill={fill(layer.stitch)} />
+							<path d={layer.d} fill={stitchColor(layer.stitch, recolor)} />
 						{/each}
 					</g>
 				{/each}

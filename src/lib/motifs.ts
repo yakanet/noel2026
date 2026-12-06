@@ -1,7 +1,7 @@
 // Knitted motifs, drawn stitch by stitch like the pattern of a Christmas sweater.
 // Each letter is one stitch colour, a dot leaves the stitch empty.
 
-import type { PaletteColor } from '#lib/palette.ts';
+import { cssColor, type PaletteColor } from '#lib/palette.ts';
 
 export type Stitch = 'W' | 'K' | 'O' | 'G' | 'R' | 'Y' | 'B';
 
@@ -17,6 +17,10 @@ export const STITCH_COLORS: Record<Stitch, PaletteColor> = {
 
 /** Stitch colours replaced on a given background, e.g. green stitches on a green band. */
 export type Recolor = Partial<Record<Stitch, PaletteColor>>;
+
+export function stitchColor(stitch: Stitch, recolor: Recolor = {}): string {
+	return cssColor(recolor[stitch] ?? STITCH_COLORS[stitch]);
+}
 
 const GRIDS = {
 	snowman: [
@@ -137,6 +141,20 @@ const GRIDS = {
 		'.WWWWWWWWWWWW.',
 		'WWWWWWWWWWWWWW',
 		'.WWWWWWWWWWWW.'
+	],
+	beanie: [
+		'......WWWW......',
+		'.....WWWWWW.....',
+		'......WWWW......',
+		'.....RRRRRR.....',
+		'...RRRRRRRRRR...',
+		'..RRRWRRRRWRRR..',
+		'.RRRWWWRRWWWRRR.',
+		'.RRRRWRRRRWRRRR.',
+		'RRRRRRRRRRRRRRRR',
+		'WWWWWWWWWWWWWWWW',
+		'WRWRWRWRWRWRWRWR',
+		'WWWWWWWWWWWWWWWW'
 	],
 	snowflake: [
 		'.....R.....',

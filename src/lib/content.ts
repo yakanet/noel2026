@@ -2,11 +2,12 @@
 
 import type { CountdownLabels } from '#lib/countdown.ts';
 import type { MotifName } from '#lib/motifs.ts';
+import { couplePhotos, type CouplePhoto } from '#lib/photos.ts';
 
 export type Couple = {
 	names: string;
-	/** Imported image url; the patch shows a placeholder while it is missing. */
-	photo?: string;
+	/** The first one shows; a click pulls the thread to the next. */
+	photos: CouplePhoto[];
 };
 
 /** A patch with a small label, a headline and a sentence. */
@@ -29,10 +30,10 @@ const melissa = 'Melissa & Thomas';
 const bunny = 'Bunny & Mathieu';
 
 const coupleList: Couple[] = [
-	{ names: carole },
-	{ names: coline },
-	{ names: melissa },
-	{ names: bunny }
+	{ names: carole, photos: couplePhotos.carole },
+	{ names: coline, photos: couplePhotos.coline },
+	{ names: melissa, photos: couplePhotos.melissa },
+	{ names: bunny, photos: couplePhotos.bunny }
 ];
 
 export const content = {
@@ -94,8 +95,7 @@ export const content = {
 	couples: {
 		title: 'Les couples',
 		lead: "Assortis comme les deux manches d'un même pull.",
-		list: coupleList,
-		photoPlaceholder: 'Photo à venir'
+		list: coupleList
 	},
 
 	draw: {

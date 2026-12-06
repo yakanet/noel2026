@@ -3,6 +3,7 @@
 	import { motifs } from '#lib/motifs.ts';
 	import CareLabel from '#lib/components/CareLabel.svelte';
 	import Countdown from '#lib/components/Countdown.svelte';
+	import CouplePortrait from '#lib/components/CouplePortrait.svelte';
 	import Motif from '#lib/components/Motif.svelte';
 	import Patch from '#lib/components/Patch.svelte';
 	import Section from '#lib/components/Section.svelte';
@@ -81,11 +82,7 @@
 						--patch-padding="14px"
 						--patch-gap="12px"
 					>
-						{#if couple.photo}
-							<img class="photo" src={couple.photo} alt={couple.names} />
-						{:else}
-							<div class="photo placeholder">{couples.photoPlaceholder}</div>
-						{/if}
+						<CouplePortrait photos={couple.photos} alt={couple.names} />
 						<span class="couple-names">{couple.names}</span>
 					</Patch>
 				</div>
@@ -226,21 +223,6 @@
 	.patch-headline {
 		font-size: var(--headline-size, clamp(28px, 3.4vw, 38px));
 		color: var(--headline-color, var(--red));
-	}
-
-	.photo {
-		width: 100%;
-		aspect-ratio: 1;
-		object-fit: cover;
-		display: block;
-	}
-
-	.placeholder {
-		background: color-mix(in srgb, var(--cream) 15%, transparent);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		font-size: 14px;
 	}
 
 	.couple-names {

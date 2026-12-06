@@ -25,3 +25,6 @@ vite.config.ts.timestamp-*
 
 # Local planning notes: they mention the hidden draw constraint, keep them out of the public repo
 /.claude/
+
+# Original couple photos: only the cropped copies from scripts/couple-photos.sh are published
+/raw-pictures/

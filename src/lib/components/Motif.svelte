@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { motifs, STITCH_COLORS, type MotifName } from '#lib/motifs.ts';
-	import { cssColor } from '#lib/palette.ts';
+	import { motifs, stitchColor, type MotifName, type Recolor } from '#lib/motifs.ts';
 
 	type Props = {
 		name: MotifName;
@@ -8,9 +7,10 @@
 		stitch?: number;
 		/** Accessible name; without it the motif is decorative. */
 		label?: string;
+		recolor?: Recolor;
 	};
 
-	let { name, stitch = 3, label }: Props = $props();
+	let { name, stitch = 3, label, recolor }: Props = $props();
 
 	let motif = $derived(motifs[name]);
 </script>
@@ -25,7 +25,7 @@
 	aria-hidden={label === undefined}
 >
 	{#each motif.layers as layer (layer.stitch)}
-		<path d={layer.d} fill={cssColor(STITCH_COLORS[layer.stitch])} />
+		<path d={layer.d} fill={stitchColor(layer.stitch, recolor)} />
 	{/each}
 </svg>
 
