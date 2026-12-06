@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { content } from '#lib/content.ts';
+	import { content, type PatchText } from '#lib/content.ts';
+	import { motifs } from '#lib/motifs.ts';
 	import CareLabel from '#lib/components/CareLabel.svelte';
 	import Countdown from '#lib/components/Countdown.svelte';
 	import Motif from '#lib/components/Motif.svelte';
@@ -11,6 +12,11 @@
 	// Alternating fabrics and slight rotations make the patches look hand-sewn.
 	const coupleFabrics = ['green', 'red'] as const;
 	const coupleTilts = [-2, 1.5, -1, 2];
+
+	// Programme motifs share the height of the tallest one, so the three titles line up.
+	const SLOT_STITCH = 4;
+	const slotMotifHeight =
+		Math.max(...programme.slots.map((slot) => motifs[slot.motif].height)) * SLOT_STITCH;
 </script>
 
 <svelte:head>
@@ -18,7 +24,7 @@
 	<meta name="description" content={content.intro} />
 </svelte:head>
 
-{#snippet rule(r: { label: string; headline: string; text: string })}
+{#snippet patchText(r: PatchText)}
 	<span class="patch-label">{r.label}</span>
 	<h3 class="patch-headline">{r.headline}</h3>
 	<p>{r.text}</p>
@@ -30,6 +36,7 @@
 			<p class="kicker">{content.kicker}</p>
 			<h1>{content.title}</h1>
 			<p class="dateline">{content.dateLabel}</p>
+			<p class="dress-code">{content.dressCode}</p>
 			<p class="intro">{content.intro}</p>
 		</div>
 		<div class="hero-side">
@@ -39,12 +46,14 @@
 	</header>
 
 	<Section title={programme.title} lead={programme.lead} motif="star">
-		<div class="row">
-			{#each programme.slots as slot}
+		<div class="row programme">
+			{#each programme.slots as slot (slot.label)}
 				<div class="cell">
 					<Patch fabric="green">
-						<span class="slot-when">{slot.when}</span>
-						<span>{slot.what}</span>
+						<div class="slot-motif" style:height="{slotMotifHeight}px">
+							<Motif name={slot.motif} stitch={SLOT_STITCH} />
+						</div>
+						{@render patchText(slot)}
 					</Patch>
 				</div>
 			{/each}
@@ -54,10 +63,10 @@
 	<Section title={rules.title} lead={rules.lead} motif="tree">
 		<div class="row">
 			<div class="cell">
-				<Patch fabric="cream" tilt={-1.5}>{@render rule(rules.children)}</Patch>
+				<Patch fabric="cream" tilt={-1.5}>{@render patchText(rules.children)}</Patch>
 			</div>
 			<div class="cell wide">
-				<Patch fabric="cream" thread="green" tilt={1}>{@render rule(rules.adults)}</Patch>
+				<Patch fabric="cream" thread="green" tilt={1}>{@render patchText(rules.adults)}</Patch>
 			</div>
 		</div>
 	</Section>
@@ -143,7 +152,6 @@
 
 	.kicker,
 	.dateline,
-	.slot-when,
 	.patch-label,
 	.couple-names,
 	.giver,
@@ -164,6 +172,13 @@
 
 	.dateline {
 		font-size: 22px;
+	}
+
+	.dress-code {
+		align-self: flex-start;
+		border: 2px dashed var(--cream);
+		padding: 6px 14px;
+		font-style: italic;
 	}
 
 	.intro {
@@ -190,18 +205,27 @@
 		flex: 1.4 1 380px;
 	}
 
-	.slot-when {
-		font-size: 20px;
+	.slot-motif {
+		display: flex;
+		align-items: flex-end;
+		margin-bottom: 6px;
+	}
+
+	/* The same patch text, recoloured for the green fabric of the programme. */
+	.programme {
+		--label-color: var(--gold);
+		--headline-color: var(--cream);
+		--headline-size: 26px;
 	}
 
 	.patch-label {
 		font-size: 15px;
-		color: var(--green);
+		color: var(--label-color, var(--green));
 	}
 
 	.patch-headline {
-		font-size: clamp(28px, 3.4vw, 38px);
-		color: var(--red);
+		font-size: var(--headline-size, clamp(28px, 3.4vw, 38px));
+		color: var(--headline-color, var(--red));
 	}
 
 	.photo {

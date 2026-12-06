@@ -1,6 +1,7 @@
 // Every text and fact shown on the site lives here, so content changes never touch the layout.
 
 import type { CountdownLabels } from '#lib/countdown.ts';
+import type { MotifName } from '#lib/motifs.ts';
 
 export type Couple = {
 	names: string;
@@ -8,10 +9,14 @@ export type Couple = {
 	photo?: string;
 };
 
-export type ProgrammeSlot = {
-	when: string;
-	what: string;
+/** A patch with a small label, a headline and a sentence. */
+export type PatchText = {
+	label: string;
+	headline: string;
+	text: string;
 };
+
+export type ProgrammeSlot = PatchText & { motif: MotifName };
 
 export type Gift = {
 	from: string;
@@ -36,6 +41,7 @@ export const content = {
 	/** Christmas day, local time: the countdown targets its midnight. */
 	date: new Date(2026, 11, 25),
 	dateLabel: '25 décembre 2026, Pézenas',
+	dressCode: "Tenue de soirée de rigueur. Le pull moche, c'est seulement pour le site.",
 	countdown: {
 		remaining: { before: 'Plus que', after: 'jours' },
 		tomorrow: { before: "C'est", main: 'demain' },
@@ -43,15 +49,30 @@ export const content = {
 		over: { before: 'Rendez-vous en' }
 	} satisfies CountdownLabels,
 	intro:
-		'Cette année, Noël se tricote à Pézenas. Une maille pour chaque membre de la famille, un fil rouge pour les cadeaux, et un pull bien moche pour tenir chaud à tout le monde. Sortez les aiguilles, on vous explique tout.',
+		'Cette année, Noël se tricote à Pézenas. Une maille pour chaque membre de la famille, un fil rouge pour les cadeaux, et tout le monde sur son trente-et-un. Sortez les aiguilles, on vous explique tout.',
 
 	programme: {
 		title: 'Au programme',
 		lead: 'Le patron de la journée, maille après maille.',
 		slots: [
-			{ when: '[HEURE]', what: '[Ce qui se passe]' },
-			{ when: '[HEURE]', what: '[Ce qui se passe]' },
-			{ when: '[HEURE]', what: '[Ce qui se passe]' }
+			{
+				label: '1er rang',
+				headline: "L'apéro",
+				text: 'On monte les mailles : bulles, petits fours et retrouvailles.',
+				motif: 'glass'
+			},
+			{
+				label: '2e rang',
+				headline: 'Le repas de Noël',
+				text: "Le corps de l'ouvrage : la grande tablée, sans compter les rangs.",
+				motif: 'log'
+			},
+			{
+				label: '3e rang',
+				headline: "L'ouverture des cadeaux",
+				text: 'Le Père Noël passe pour les enfants, puis on rabat les mailles : chacun découvre son cadeau.',
+				motif: 'hat'
+			}
 		] satisfies ProgrammeSlot[]
 	},
 

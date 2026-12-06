@@ -99,6 +99,45 @@ const GRIDS = {
 		'.YYY.....YYY.',
 		'YY.........YY'
 	],
+	glass: [
+		'...W...W...',
+		'......W....',
+		'W.........W',
+		'WYYYYYYYYYW',
+		'WYYWYYYYYYW',
+		'.WYYYYYWYW.',
+		'.WYYYYYYYW.',
+		'..WYYWYYW..',
+		'...WYYYW...',
+		'....WWW....',
+		'.....W.....',
+		'.....W.....',
+		'.....W.....',
+		'...WWWWW...'
+	],
+	log: [
+		'...WWWWWWWWWW...',
+		'..WWWWGGWGGWWW..',
+		'.WWWWWWGRRGWWWW.',
+		'.WWWBWWWWWBWWWOO',
+		'.BBBBBBBBBBBBOYO',
+		'.BBBBBBBBBBBBOOO',
+		'.BBBBBBBBBBBBOYO',
+		'..BBBBBBBBBBBOO.'
+	],
+	hat: [
+		'...........WW.',
+		'..........WWWW',
+		'........RRRWW.',
+		'......RRRRR...',
+		'.....RRRRRR...',
+		'....RRRRRRR...',
+		'...RRRRRRRR...',
+		'..RRRRRRRRRR..',
+		'.WWWWWWWWWWWW.',
+		'WWWWWWWWWWWWWW',
+		'.WWWWWWWWWWWW.'
+	],
 	snowflake: [
 		'.....R.....',
 		'.R...R...R.',
