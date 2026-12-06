@@ -41,7 +41,7 @@ export const content = {
 	/** Christmas day, local time: the countdown targets its midnight. */
 	date: new Date(2026, 11, 25),
 	dateLabel: '25 décembre 2026, Pézenas',
-	dressCode: "Tenue de soirée de rigueur. Le pull moche, c'est seulement pour le site.",
+	dressCode: 'Tenue de soirée de rigueur, le pull de Noël reste au placard.',
 	countdown: {
 		remaining: { before: 'Plus que', after: 'jours' },
 		tomorrow: { before: "C'est", main: 'demain' },
