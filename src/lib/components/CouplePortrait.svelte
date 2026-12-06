@@ -1,17 +1,16 @@
 <script lang="ts">
 	import Motif from '#lib/components/Motif.svelte';
-	import type { Recolor } from '#lib/motifs.ts';
+	import type { PaletteColor } from '#lib/palette.ts';
 	import type { CouplePhoto } from '#lib/photos.ts';
 
 	type Props = {
 		photos: CouplePhoto[];
 		alt: string;
+		/** Wool of each head's hat, in the order of photo.hats. */
+		hatColors?: PaletteColor[];
 	};
 
-	let { photos, alt }: Props = $props();
-
-	// The two heads of a couple get hats of different colours, in the order of photo.hats.
-	const hatColors: Recolor[] = [{}, { R: 'green' }];
+	let { photos, alt, hatColors = ['red', 'green'] }: Props = $props();
 
 	let index = $state(0);
 	let hatsOn = $state(false);
@@ -59,7 +58,7 @@
 			style:width="{hat.width}%"
 			style:--tilt="{hat.tilt}deg"
 		>
-			<Motif name="beanie" recolor={hatColors[i]} />
+			<Motif name="beanie" recolor={{ R: hatColors[i] }} />
 		</span>
 	{/each}
 </button>

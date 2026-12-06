@@ -2,12 +2,15 @@
 
 import type { CountdownLabels } from '#lib/countdown.ts';
 import type { MotifName } from '#lib/motifs.ts';
+import type { PaletteColor } from '#lib/palette.ts';
 import { couplePhotos, type CouplePhoto } from '#lib/photos.ts';
 
 export type Couple = {
 	names: string;
 	/** The first one shows; a click pulls the thread to the next. */
 	photos: CouplePhoto[];
+	/** Wool of the hats, one per head; a red and a green hat by default. */
+	hatColors?: PaletteColor[];
 };
 
 /** A patch with a small label, a headline and a sentence. */
@@ -33,7 +36,7 @@ const coupleList: Couple[] = [
 	{ names: carole, photos: couplePhotos.carole },
 	{ names: coline, photos: couplePhotos.coline },
 	{ names: melissa, photos: couplePhotos.melissa },
-	{ names: bunny, photos: couplePhotos.bunny }
+	{ names: bunny, photos: couplePhotos.bunny, hatColors: ['red', 'red'] }
 ];
 
 export const content = {

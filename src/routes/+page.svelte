@@ -82,7 +82,11 @@
 						--patch-padding="14px"
 						--patch-gap="12px"
 					>
-						<CouplePortrait photos={couple.photos} alt={couple.names} />
+						<CouplePortrait
+							photos={couple.photos}
+							alt={couple.names}
+							hatColors={couple.hatColors}
+						/>
 						<span class="couple-names">{couple.names}</span>
 					</Patch>
 				</div>
