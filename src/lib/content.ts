@@ -64,7 +64,7 @@ export const content = {
 			{
 				label: '2e rang',
 				headline: 'Le repas de Noël',
-				text: "Le corps de l'ouvrage : la grande tablée, sans compter les rangs.",
+				text: "Le corps de l'ouvrage, retrouvailles autour des petits plats inattendus, sans compter les rangs.",
 				motif: 'log'
 			},
 			{
