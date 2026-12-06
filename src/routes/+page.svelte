@@ -2,6 +2,7 @@
 	import { content } from '#lib/content.ts';
 	import CareLabel from '#lib/components/CareLabel.svelte';
 	import Countdown from '#lib/components/Countdown.svelte';
+	import Motif from '#lib/components/Motif.svelte';
 	import Patch from '#lib/components/Patch.svelte';
 	import Section from '#lib/components/Section.svelte';
 
@@ -31,10 +32,13 @@
 			<p class="dateline">{content.dateLabel}</p>
 			<p class="intro">{content.intro}</p>
 		</div>
-		<Countdown target={content.date} labels={content.countdown} />
+		<div class="hero-side">
+			<Motif name="snowman" stitch={10} />
+			<Countdown target={content.date} labels={content.countdown} />
+		</div>
 	</header>
 
-	<Section title={programme.title} lead={programme.lead}>
+	<Section title={programme.title} lead={programme.lead} motif="star">
 		<div class="row">
 			{#each programme.slots as slot}
 				<div class="cell">
@@ -47,7 +51,7 @@
 		</div>
 	</Section>
 
-	<Section title={rules.title} lead={rules.lead}>
+	<Section title={rules.title} lead={rules.lead} motif="tree">
 		<div class="row">
 			<div class="cell">
 				<Patch fabric="cream" tilt={-1.5}>{@render rule(rules.children)}</Patch>
@@ -58,10 +62,10 @@
 		</div>
 	</Section>
 
-	<Section title={couples.title} lead={couples.lead}>
+	<Section title={couples.title} lead={couples.lead} motif="bauble">
 		<div class="row">
 			{#each couples.list as couple, index (couple.names)}
-				<div class="cell">
+				<div class="cell narrow">
 					<Patch
 						fabric={coupleFabrics[index % 2]}
 						tilt={coupleTilts[index]}
@@ -80,7 +84,7 @@
 		</div>
 	</Section>
 
-	<Section title={draw.title} lead={draw.lead}>
+	<Section title={draw.title} lead={draw.lead} motif="gift">
 		<div class="row draw">
 			<div class="cell wide">
 				<Patch fabric="cream">
@@ -88,7 +92,10 @@
 						{#each draw.gifts as gift (gift.from)}
 							<li>
 								<span class="giver">{gift.from}</span>
-								<span class="verb">{draw.giftVerb}</span>
+								<span class="verb">
+									<Motif name="gift" stitch={2} />
+									{draw.giftVerb}
+								</span>
 								<span class="receiver">{gift.to}</span>
 							</li>
 						{/each}
@@ -118,6 +125,15 @@
 		justify-content: space-between;
 	}
 
+	.hero-side {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: flex-end;
+		gap: 24px;
+		margin-inline: auto;
+	}
+
 	.hero-text {
 		flex: 2 1 520px;
 		display: flex;
@@ -132,7 +148,7 @@
 	.couple-names,
 	.giver,
 	.receiver {
-		font-family: var(--font-knit);
+		font-family: var(--font-display);
 	}
 
 	.kicker {
@@ -163,6 +179,11 @@
 
 	.cell {
 		flex: 1 1 240px;
+	}
+
+	/* Narrow cells keep two couples per row on a phone. */
+	.cell.narrow {
+		flex-basis: 140px;
 	}
 
 	.cell.wide {
@@ -230,7 +251,6 @@
 
 	.giver,
 	.receiver {
-		font-weight: 700;
 		font-size: 20px;
 	}
 
@@ -244,7 +264,10 @@
 
 	.verb {
 		flex: 1 1 40px;
-		text-align: center;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
 		font-style: italic;
 	}
 </style>

@@ -48,7 +48,6 @@
 
 	h3 {
 		font-size: 13px;
-		font-weight: 400;
 		border-bottom: 1px solid var(--ink);
 		padding-bottom: 8px;
 	}

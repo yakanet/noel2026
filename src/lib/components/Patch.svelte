@@ -1,10 +1,8 @@
-<script module lang="ts">
-	/** Thread colors share their names with the palette variables of app.css. */
-	export type Color = 'cream' | 'green' | 'red';
-</script>
-
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { cssColor, type PaletteColor } from '#lib/palette.ts';
+
+	type Color = Extract<PaletteColor, 'cream' | 'green' | 'red'>;
 
 	type Props = {
 		fabric: Color;
@@ -24,7 +22,7 @@
 
 <!-- Callers tune the inside with --patch-padding, --patch-gap and --patch-align. -->
 <div class="patch fabric-{fabric}" style:transform="rotate({tilt}deg)">
-	<div class="stitches" style:border-color="var(--{stitch})">
+	<div class="stitches" style:border-color={cssColor(stitch)}>
 		{@render children()}
 	</div>
 </div>

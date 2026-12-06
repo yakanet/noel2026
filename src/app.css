@@ -4,7 +4,10 @@
 	--green: #1e5b3a;
 	--cream: #f3e9d7;
 	--ink: #2a1a16;
-	--font-knit: 'Silkscreen', monospace;
+	--orange: #e8892b;
+	--gold: #f2c14e;
+	--brown: #6b4226;
+	--font-display: 'Berkshire Swash', serif;
 	--font-body: 'Rubik', system-ui, sans-serif;
 }
 
@@ -29,8 +32,8 @@ h1,
 h2,
 h3 {
 	margin: 0;
-	font-family: var(--font-knit);
-	font-weight: 700;
+	font-family: var(--font-display);
+	font-weight: 400;
 	line-height: 1.05;
 }
 

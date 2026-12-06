@@ -34,7 +34,7 @@
 
 <style>
 	.countdown {
-		font-family: var(--font-knit);
+		font-family: var(--font-display);
 		text-align: center;
 		min-width: 200px;
 	}
@@ -44,7 +44,6 @@
 	}
 
 	.big {
-		font-weight: 700;
 		font-size: 84px;
 		line-height: 1;
 	}

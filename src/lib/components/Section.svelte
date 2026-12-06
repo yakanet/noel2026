@@ -1,12 +1,19 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import type { MotifName } from '#lib/motifs.ts';
+	import Motif from './Motif.svelte';
 
-	let { title, lead, children }: { title: string; lead: string; children: Snippet } = $props();
+	type Props = { title: string; lead: string; motif: MotifName; children: Snippet };
+
+	let { title, lead, motif, children }: Props = $props();
 </script>
 
 <section>
 	<div class="head">
-		<h2>{title}</h2>
+		<div class="title">
+			<Motif name={motif} />
+			<h2>{title}</h2>
+		</div>
 		<p>{lead}</p>
 	</div>
 	{@render children()}
@@ -23,6 +30,12 @@
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
+	}
+
+	.title {
+		display: flex;
+		align-items: center;
+		gap: 14px;
 	}
 
 	h2 {
