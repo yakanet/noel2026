@@ -236,9 +236,10 @@
 		padding: 0;
 	}
 
+	/* Equal side columns keep the verb at the same place on every row. */
 	.gifts li {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 		align-items: center;
 		gap: 12px;
 		padding: 14px 0;
@@ -260,14 +261,30 @@
 
 	.receiver {
 		color: var(--red);
+		text-align: right;
 	}
 
 	.verb {
-		flex: 1 1 40px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 8px;
 		font-style: italic;
+	}
+
+	/* On a phone the three columns are too narrow: giver, verb and receiver stack instead. */
+	@media (max-width: 560px) {
+		.gifts li {
+			grid-template-columns: 1fr;
+			gap: 4px;
+		}
+
+		.verb {
+			justify-content: flex-start;
+		}
+
+		.receiver {
+			text-align: left;
+		}
 	}
 </style>
