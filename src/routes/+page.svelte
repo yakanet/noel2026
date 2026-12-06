@@ -92,6 +92,7 @@
 				</div>
 			{/each}
 		</div>
+		<p class="hint">{couples.hint}</p>
 	</Section>
 
 	<Section title={draw.title} lead={draw.lead} motif="gift">
@@ -227,6 +228,13 @@
 	.patch-headline {
 		font-size: var(--headline-size, clamp(28px, 3.4vw, 38px));
 		color: var(--headline-color, var(--red));
+	}
+
+	.hint {
+		margin: 0;
+		text-align: center;
+		font-style: italic;
+		font-size: 15px;
 	}
 
 	.couple-names {

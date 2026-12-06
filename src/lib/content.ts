@@ -98,7 +98,8 @@ export const content = {
 	couples: {
 		title: 'Les couples',
 		lead: "Assortis comme les deux manches d'un même pull.",
-		list: coupleList
+		list: coupleList,
+		hint: 'Les nuits sont fraîches à Noël : passez sur une photo pour couvrir les têtes, cliquez pour voir la suite.'
 	},
 
 	draw: {
